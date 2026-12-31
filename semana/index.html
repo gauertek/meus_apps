@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Quadro da Semana</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<meta name="theme-color" content="#b85f1e">
+<style>*{box-sizing:border-box}body{margin:0;background:#141414;color:#eee;font:18px/1.5 system-ui,sans-serif}main{max-width:460px;margin:0 auto;padding:40px 22px;text-align:center}img{width:112px;height:112px;border-radius:26px}h1{font-size:28px;margin:16px 0 8px}p{margin:10px 0;color:#c4c4c4}.b{display:block;width:100%;margin:22px 0 12px;padding:16px;border:0;border-radius:14px;background:#e08a4c;color:#1a1a1a;font:700 19px system-ui,sans-serif;cursor:pointer;text-decoration:none}a{color:#f0a870}[hidden]{display:none!important}small{color:#9a9a9a}ul{list-style:none;padding:0;margin:26px 0}li a{display:flex;align-items:center;gap:16px;padding:12px 14px;margin:10px 0;border-radius:16px;background:#242424;color:#eee;text-decoration:none;font-weight:600;text-align:left}li img{width:52px;height:52px;border-radius:13px}</style>
+</head>
+<body>
+<main>
+<img src="icone-192.png" alt=""><h1>Quadro da Semana</h1>
+<button class="b" id="inst" type="button" hidden>Instalar</button>
+<p id="dica">Toque nos três pontinhos do Chrome, em "Instalar e criar atalho" e depois em "Instalar".</p>
+<p><a href="abrir.html">Só abrir, sem instalar</a></p>
+<p><small><a href="../">Ver os outros apps</a></small></p>
+</main>
+<script>
+let pedido=null;const bt=document.getElementById('inst'),dica=document.getElementById('dica');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;bt.hidden=false;dica.textContent='Toque em Instalar e confirme.'});
+bt.onclick=async()=>{if(!pedido)return;const p=pedido;pedido=null;bt.hidden=true;p.prompt();const r=await p.userChoice;dica.textContent=r.outcome==='accepted'?'Instalando… o ícone aparece em alguns segundos.':'Não instalou. Recarregue a página para tentar de novo.'};
+addEventListener('appinstalled',()=>{bt.hidden=true;dica.textContent='Pronto! Procure o ícone Quadro da Semana no celular.'});
+</script>
+</body>
+</html>
